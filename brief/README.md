@@ -2,7 +2,7 @@
 
 A dynamic brief is a questionnaire that asks different follow-up questions based on prior answers and produces a versioned project specification. It is the proposed intake layer for AI-assisted website development.
 
-**Status:** This directory contains a runnable subset of the contract for a synthetic catalogue. The production form and AI adapter are not shipped here. A separate application already uses website and e-commerce templates, including a conditional follow-up in the latter. It is an implementation reference, not a dependency or a package shipped here. No production data, private configuration, or application source is included.
+**Status:** This directory contains a runnable subset of the contract for a synthetic catalogue. The production form is not shipped here. The optional clarification adapter uses only a bundled synthetic brief and cannot approve a handoff. A separate application already uses website and e-commerce templates, including a conditional follow-up in the latter. It is an implementation reference, not a dependency or a package shipped here. No production data, private configuration, or application source is included.
 
 ## Branching rules
 
@@ -50,3 +50,5 @@ The commands use bundled fictional answers. Checkout adds payment and delivery q
 ```
 
 With checkout disabled, no payment or delivery answers are exported. While approval is pending, the agent can propose a plan but must not treat it as approved implementation scope. After approval, an example task would be to render fixture products and add an enquiry form. Corresponding acceptance checks: product detail pages resolve; required fields validate; checkout is absent. This contract does not itself run those checks.
+
+Use the [strict handoff schema](contracts/handoff-v0.1.schema.json) with `node brief/contracts/validate.mjs <artifact.json>`. Validation checks shape and branch consistency, not a person’s authority or intent. The [model demo](providers/README.md) is a separate preview-only path.

@@ -7,9 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test packages/web-core/index.test.mjs tests/documentation-links.test.mjs tests/dynamic-brief.test.mjs",
+    "test": "node --test packages/web-core/index.test.mjs tests/documentation-links.test.mjs tests/dynamic-brief.test.mjs tests/handoff-contract.test.mjs tests/brief-provider.test.mjs tests/framework-cli.test.mjs",
     "example": "node examples/web-core.mjs",
     "example:brief": "node examples/dynamic-brief.mjs",
-    "example:brief:screen": "node examples/serve-brief-screen.mjs"
+    "example:brief:screen": "node examples/serve-brief-screen.mjs",
+    "framework": "node bin/framework.mjs"
   }
 }

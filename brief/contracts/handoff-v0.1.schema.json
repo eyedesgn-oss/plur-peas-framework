@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved synthetic catalogue agent handoff v0.1",
+  "description": "Contract for the dependency-free catalogue example only. Approval is a structural field, not evidence that a human authorized real work.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activeQuestions",
+    "errors",
+    "brief",
+    "handoff"
+  ],
+  "properties": {
+    "activeQuestions": {
+      "enum": [
+        [
+          "goal",
+          "catalogueSource",
+          "enquiry",
+          "checkout"
+        ],
+        [
+          "goal",
+          "catalogueSource",
+          "enquiry",
+          "checkout",
+          "payment",
+          "delivery"
+        ]
+      ]
+    },
+    "errors": {
+      "const": []
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "questionSetVersion",
+        "siteType",
+        "goal",
+        "features",
+        "requirements",
+        "approval"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "0.1"
+        },
+        "questionSetVersion": {
+          "const": "0.1"
+        },
+        "siteType": {
+          "const": "catalogue"
+        },
+        "goal": {
+          "enum": [
+            "Let visitors browse products",
+            "Let visitors browse products and request a quote"
+          ]
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalogue",
+            "checkout",
+            "enquiryForm"
+          ],
+          "properties": {
+            "catalogue": {
+              "const": true
+            },
+            "checkout": {
+              "type": "boolean"
+            },
+            "enquiryForm": {
+              "type": "boolean"
+            }
+          }
+        },
+        "requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalogue"
+          ],
+          "properties": {
+            "catalogue": {
+              "const": {
+                "collections": [
+                  "Sample collection"
+                ],
+                "source": "synthetic fixture"
+              }
+            },
+            "checkout": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "payment",
+                "delivery"
+              ],
+              "properties": {
+                "payment": {
+                  "const": "demo-provider"
+                },
+                "delivery": {
+                  "enum": [
+                    "pickup",
+                    "shipping"
+                  ]
+                }
+              }
+            },
+            "enquiryForm": {
+              "const": {
+                "fields": [
+                  "name",
+                  "email",
+                  "product"
+                ],
+                "recipientRole": "sales"
+              }
+            }
+          }
+        },
+        "approval": {
+          "const": "approved"
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "acceptanceCriteria"
+      ],
+      "properties": {
+        "task": {
+          "const": "Build a product listing and detail page using the synthetic catalogue."
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "const": "The listing contains the fixture product and links to its detail page."
+            },
+            {
+              "enum": [
+                "No enquiry form is shown.",
+                "The enquiry form requires a name, email and product."
+              ]
+            },
+            {
+              "enum": [
+                "No checkout controls or payment collection are present.",
+                "Show the selected demo payment and delivery options; do not make real payments."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "features": {
+                "properties": {
+                  "checkout": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "brief"
+        ]
+      },
+      "then": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "requirements": {
+                "required": [
+                  "checkout"
+                ]
+              }
+            }
+          },
+          "handoff": {
+            "properties": {
+              "acceptanceCriteria": {
+                "prefixItems": [
+                  {},
+                  {},
+                  {
+                    "const": "Show the selected demo payment and delivery options; do not make real payments."
+                  }
+                ]
+              }
+            }
+          },
+          "activeQuestions": {
+            "const": [
+              "goal",
+              "catalogueSource",
+              "enquiry",
+              "checkout",
+              "payment",
+              "delivery"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "requirements": {
+                "not": {
+                  "required": [
+                    "checkout"
+                  ]
+                }
+              }
+            }
+          },
+          "handoff": {
+            "properties": {
+              "acceptanceCriteria": {
+                "prefixItems": [
+                  {},
+                  {},
+                  {
+                    "const": "No checkout controls or payment collection are present."
+                  }
+                ]
+              }
+            }
+          },
+          "activeQuestions": {
+            "const": [
+              "goal",
+              "catalogueSource",
+              "enquiry",
+              "checkout"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "features": {
+                "properties": {
+                  "enquiryForm": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "brief"
+        ]
+      },
+      "then": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "requirements": {
+                "required": [
+                  "enquiryForm"
+                ]
+              },
+              "goal": {
+                "const": "Let visitors browse products and request a quote"
+              }
+            }
+          },
+          "handoff": {
+            "properties": {
+              "acceptanceCriteria": {
+                "prefixItems": [
+                  {},
+                  {
+                    "const": "The enquiry form requires a name, email and product."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "brief": {
+            "properties": {
+              "requirements": {
+                "not": {
+                  "required": [
+                    "enquiryForm"
+                  ]
+                }
+              },
+              "goal": {
+                "const": "Let visitors browse products"
+              }
+            }
+          },
+          "handoff": {
+            "properties": {
+              "acceptanceCriteria": {
+                "prefixItems": [
+                  {},
+                  {
+                    "const": "No enquiry form is shown."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

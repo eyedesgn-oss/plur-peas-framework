@@ -4,7 +4,7 @@ A framework for AI-assisted website development. It connects a structured projec
 
 ## Development status
 
-Early-stage release candidate. Web Core provides runnable metadata and routing helpers. A runnable catalogue example demonstrates the dynamic brief and prepares an agent handoff; it does not call an AI model. Brief Cabinet is a separate application. This repository does not yet include a website generator or a hosted briefing service.
+Early-stage release candidate. Web Core provides runnable metadata and routing helpers. The synthetic catalogue brief and handoff validator are runnable without an AI model. The optional model demo only drafts suggestions for review from synthetic inputs. Brief Cabinet is a separate application. This repository does not yet include a website generator or a hosted briefing service.
 
 ## Start here: from brief to publication
 
@@ -17,7 +17,7 @@ Use this repository as a playbook and a kit of reusable parts, not as a one-clic
 5. Assemble the front from approved blocks and connect an approved backend starter only when needed.
 6. Verify in preview, then follow the [site launch procedure](standards/site-launch.md) before publishing to hosting or a VPS.
 
-See the [stage-by-stage architecture](docs/ARCHITECTURE.md), [Next.js backend scaffold](templates/backend-starter/README.md), and [Codex instructions](AGENTS.md). The [synthetic brief](brief/README.md) already runs locally with no model or external service. The backend scaffold contains file stubs and checklists only. A full site starter, runnable backend and deployment adapters are not implemented yet.
+See the [stage-by-stage architecture](docs/ARCHITECTURE.md), [Next.js backend scaffold](templates/backend-starter/README.md), and [Codex instructions](AGENTS.md). The [synthetic brief](brief/README.md) already runs locally with no model or external service. The backend scaffold remains a planning asset. A separate [working Next.js example](examples/website-starter/README.md) implements a read-only synthetic catalogue and process health API. The [pipeline diagram](docs/PIPELINE.md) shows the required approvals.
 
 ## Quick start
 
@@ -29,6 +29,23 @@ npm run example
 npm run example:brief
 npm run example:brief:screen
 ```
+
+## Exercise the full synthetic path
+
+In a shell from the root, run the commands below (use UTF-8 output redirection). The browser preview is loopback-only.
+
+```sh
+node bin/framework.mjs brief --no-enquiry > brief-demo.json
+node bin/framework.mjs validate brief-demo.json
+node bin/framework.mjs site brief-demo.json --check
+npm --prefix examples/website-starter ci
+npm --prefix examples/website-starter run build
+node bin/framework.mjs site brief-demo.json
+```
+
+Open http://127.0.0.1:3100/. The CLI validates the approved synthetic artifact before launching the read-only example. Checkout and enquiry requirements fail this gate because they are not implemented in the starter. This path does not generate arbitrary websites or verify approval outside the demo.
+
+Run `node bin/framework.mjs --help` for the interactive demo and optional [clarification adapter](brief/providers/README.md). [Browser QA](tests/site-qa/README.md), [preview adapters](preview/adapters/README.md) and [motion snippets](examples/motion/README.md) are separate, opt-in tools. No production service is connected.
 
 ## Repository map
 
@@ -51,4 +68,4 @@ npm run example:brief:screen
 
 ## License
 
-This private release candidate includes an [MIT license](LICENSE) for its selected contents; it has not been published. The license does not extend to separate applications, client material, or third-party assets.
+The repository includes an [MIT license](LICENSE) for its selected contents. This does not imply a tagged release. The license does not extend to separate applications, client material, or third-party assets.

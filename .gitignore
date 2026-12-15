@@ -1,0 +1,4 @@
+# Local demo artifacts and private configuration
+/brief-demo.json
+.env*
+!.env.example

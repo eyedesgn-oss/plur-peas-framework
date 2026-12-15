@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible motion examples</title>
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <main>
+    <h1>Accessible motion examples</h1>
+    <section aria-labelledby="basic-title">
+      <h2 id="basic-title">Basic: disclosure and feedback</h2>
+      <details>
+        <summary>Show delivery details</summary>
+        <p>Delivery follows your chosen method. Review the method before confirming.</p>
+      </details>
+    </section>
+    <section class="motion-demo" aria-labelledby="enhanced-title">
+      <h2 id="enhanced-title">Enhanced: optional emphasis</h2>
+      <input id="enhanced" type="checkbox">
+      <label for="enhanced">Enable enhanced emphasis</label>
+      <p>The emphasis follows pointer hover or keyboard focus when motion is allowed.</p>
+      <div class="preview">
+        <article class="card">
+          <h3>Delivery summary</h3>
+          <p>Compare the available collection and delivery options.</p>
+          <a href="#options">Read delivery options</a>
+        </article>
+      </div>
+      <div id="options">
+        <h3>Delivery options</h3>
+        <p>Choose collection or standard delivery at checkout.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

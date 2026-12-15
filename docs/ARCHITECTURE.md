@@ -10,11 +10,13 @@ The framework is a kit of replaceable building blocks for an AI-assisted deliver
 | [Design research](../templates/figma-agent/README.md) | Brief, approved references and available design system | Evidence notes, interaction patterns and constraints | Portable instructions |
 | Component selection | Research notes, stack and project constraints | A component manifest with verified sources | Protocol below |
 | [Backend scaffold](../templates/backend-starter/README.md) | Approved implementation profile and required capabilities | File stubs, project plan and responsibilities | Scaffold only; no server or GitHub template configured |
-| Frontend and [Web Core](../packages/web-core/README.md) | Approved interfaces, tokens and content | Frontend integrated against the service contract | SEO and routing utilities run; full starter planned |
+| Frontend and [Web Core](../packages/web-core/README.md) | Approved interfaces, tokens and content | Frontend integrated against the service contract | SEO and routing utilities and a read-only starter run |
 | [Motion](../standards/motion.md) | Approved design and interaction rules | A basic pass, with enhanced motion only where agreed | Documented |
-| [Verification and release](../standards/release-and-security.md) | Release candidate, evidence and approvals | Verified staging preview or published site | Documented; no generic deployment adapter shipped |
+| [Verification and release](../standards/release-and-security.md) | Release candidate, evidence and approvals | Verified staging preview or published site | Documented with optional local and staging templates |
 
 ## Delivery stages
+
+See the [six-block pipeline diagram](PIPELINE.md) for a compact view of the same approvals.
 
 | Stage | Do the work | Exit artifact or gate |
 | --- | --- | --- |

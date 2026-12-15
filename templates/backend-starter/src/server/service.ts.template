@@ -1,0 +1,3 @@
+// Expected project destination: src/server/<approved-capability>/service.ts
+// TODO: implement approved business rules against the reviewed contract.
+// TODO: add interfaces/adapters for approved I/O and synthetic tests only as needed.

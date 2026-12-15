@@ -1,0 +1,5 @@
+// Expected project destination: src/app/api/v1/<approved-resource>/route.ts
+// TODO: reference the reviewed, versioned request and response contract.
+// TODO: implement only approved HTTP methods; validate input on the server.
+// TODO: apply scope-specific access control, call the service, map errors.
+// No handler is exported by this scaffold.

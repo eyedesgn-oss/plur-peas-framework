@@ -1,0 +1,3 @@
+// Expected project destination: src/contracts/<approved-resource>.ts
+// TODO: define input, output and error contracts with synthetic examples.
+// TODO: document required fields, limits and compatibility/version rules.

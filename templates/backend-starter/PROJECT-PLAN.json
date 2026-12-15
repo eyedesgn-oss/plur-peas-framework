@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "profile": null,
+  "status": "scaffold",
+  "approvedBriefRef": null,
+  "capabilities": [],
+  "openDecisions": [],
+  "checks": [
+    {
+      "id": "scope-approved",
+      "state": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "contract-reviewed",
+      "state": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "synthetic-tests",
+      "state": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "local-build",
+      "state": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "staging-smoke",
+      "state": "not_run",
+      "evidence": null
+    }
+  ],
+  "release": {
+    "productionApproved": false,
+    "indexingApproved": false,
+    "rollbackRef": null
+  }
+}

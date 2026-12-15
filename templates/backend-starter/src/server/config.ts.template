@@ -1,0 +1,3 @@
+// Expected project destination: src/server/config.ts
+// TODO: allowlist and validate runtime variables once, server side.
+// TODO: fail safely for missing required values without exposing their contents.

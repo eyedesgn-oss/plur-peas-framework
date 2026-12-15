@@ -1,0 +1,3 @@
+// Expected project destination: tests/<approved-resource>.contract.test.ts
+// TODO: add success and rejection cases with synthetic inputs.
+// TODO: verify that fixtures and real local implementations expose the same schema.

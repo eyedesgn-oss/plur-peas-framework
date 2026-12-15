@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3ec; color: #24231f; font: 1rem/1.5 system-ui, sans-serif; }
+main { inline-size: min(100% - 2rem, 42rem); margin: clamp(2rem, 12vh, 8rem) auto; }
+header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-block-end: 1px solid #716e62; }
+.eyebrow { font-weight: 650; }
+h1 { font: 500 clamp(2rem, 8vw, 3.75rem)/1.07 Georgia, serif; margin: 2rem 0 1.5rem; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { margin-block-end: .75rem; }
+label { display: block; border: 1px solid #716e62; padding: .75rem 1rem; margin-block-end: .5rem; }
+label:has(input:checked) { background: #dee6c8; }
+input { accent-color: #394521; margin-inline-end: .6rem; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-start: 1.5rem; }
+button { min-block-size: 2.75rem; padding: .5rem 1rem; background: transparent; color: inherit; border: 1px solid #716e62; border-radius: 0; font: inherit; }
+button:disabled { opacity: .48; }
+#next:not(:disabled) { background: #394521; border-color: #394521; color: #fff; }
+:focus-visible { outline: 3px solid #694900; outline-offset: 3px; }
+.note { color: #525044; font-size: .9rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: 1rem; }

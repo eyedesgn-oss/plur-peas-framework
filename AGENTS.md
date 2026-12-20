@@ -19,3 +19,7 @@
 - Preserve source provenance and attribution when adapting a standard; do not treat a documented proposal, synthetic test or historical result as a current production capability.
 - The documentation link test does not verify anchors or external links. CI configuration alone is not evidence that a remote run passed.
 - Do not deploy, migrate production data or change repository visibility without the required authorization and checks.
+
+## Design system navigation
+
+- [AI-Ready Design System](docs/AI-READY-DESIGN-SYSTEM.md) — optional pilot proposal, eight-part inventory and reuse checks. Consult it when evolving component selection, design handoff or AI guidance.
